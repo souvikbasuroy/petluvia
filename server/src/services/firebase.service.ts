@@ -42,6 +42,7 @@ export function getExtensionForMimeType(mimeType: string): string {
 class FirebaseService {
   private static instance: FirebaseService;
   private initialized = false;
+  private firestore: Firestore | undefined;
 
   private constructor() {
     try {
@@ -65,6 +66,9 @@ class FirebaseService {
         storageBucket: FIREBASE_STORAGE_BUCKET,
         credential,
       });
+
+      this.firestore = getFirestore(admin.app(), 'default');
+      this.firestore.settings({ ignoreUndefinedProperties: true });
 
       this.initialized = true;
       console.log(
@@ -122,7 +126,8 @@ class FirebaseService {
 
   public getFirestore(): Firestore {
     if (!this.initialized) throw new Error('Firebase Service is not initialized');
-    return getFirestore(admin.app(), 'default');
+    if (!this.firestore) throw new Error('Firestore is not initialized');
+    return this.firestore;
   }
   public async uploadConversationMedia(buffer: Buffer, conversationId: string, mimeType: string, fileName: string): Promise<string> {
     if (!this.initialized) throw new Error('Firebase Service is not initialized');
