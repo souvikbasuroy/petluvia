@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <meta name="description" content="PETLUVIA — Every Little Life Deserves a Big Love." />
+    <link rel="icon" type="image/png" href="/assets/images/PetLuvia__A_Little_Love_cd312681.png" />
+    <title>PETLUVIA — Every Little Life Deserves a Big Love</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <script>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro');
+        setTimeout(function () { document.documentElement.classList.remove('intro'); }, 4000);
+      }
+      (function () {
+        var root = document.documentElement;
+        var modes = ['desk', 'mob', 'mob-l', 'tab', 'tab-l', 'tab-p'];
+        window.fit = function () {
+          var vw = innerWidth, vh = innerHeight;
+          var mode = getComputedStyle(root).getPropertyValue('--mode').trim() || 'mob';
+          root.classList.remove.apply(root.classList, modes.concat(['tall', 'ex1', 'ex2', 'ex3']));
+          root.classList.add(mode);
+          if (mode.indexOf('tab') === 0) root.classList.add('tab');
+          if (mode.indexOf('mob') === 0) root.classList.add('mob');
+          if (mode === 'desk') {
+            var scale = vw / vh > 1280 / 800 ? vh / 800 : vw / 1280;
+            root.style.setProperty('--s', String(scale));
+            root.style.setProperty('--W', String(vw / scale));
+            root.style.setProperty('--H', String(vh / scale));
+            if (vh / scale > 845) root.classList.add('tall');
+            var extra = Math.max(0, Math.min(3, Math.floor((vw / scale - 1294) / 218.33)));
+            if (extra) root.classList.add('ex' + extra);
+          }
+        };
+        window.fit();
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

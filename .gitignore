@@ -1,0 +1,21 @@
+# Dependencies and generated output
+**/node_modules/
+**/dist/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+**/serviceAccount*.json
+
+# Local pet database and adoption request data
+server/data/*.json
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
+.codex-write-access-check

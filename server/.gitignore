@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.venv/
+ai-agents/.venv/
+ai-agents/**/__pycache__/
+ai-agents/**/*.pyc
+.env
+*.log
+.DS_Store
+serviceAccount.json
