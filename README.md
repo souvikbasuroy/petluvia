@@ -1,106 +1,141 @@
+<div align="center">
+
 # 🐾 PETLUVIA
 
-### Every little life deserves a big love.
+### *Every little life deserves a big love.*
 
-PETLUVIA is a full-stack pet adoption and rehoming platform that helps pet owners, adopters, rescuers, volunteers, and shelters connect. Users can publish pet listings, explore pets and their locations, message owners privately, and get help preparing listings with AI.
+A full-stack pet adoption and rehoming platform connecting pet owners,<br>
+adopters, rescuers, volunteers and shelters.
 
-**Project type:** Full-stack web application  
-**Frontend:** React, TypeScript, Vite  
-**Backend:** Express 5, TypeScript, Firebase Admin SDK  
-**Data and authentication:** Firebase Authentication, Cloud Firestore, Firebase Cloud Storage  
-**AI:** Four CrewAI tasks powered by Gemini  
-**Deployment:** Vercel, Google Cloud Run, Google Cloud Build, Docker
+<br>
 
----
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Express](https://img.shields.io/badge/Express_5-000000?style=for-the-badge&logo=express&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-DD2C00?style=for-the-badge&logo=firebase&logoColor=white)
 
-## Architecture and workflow
+![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Cloud Run](https://img.shields.io/badge/Cloud_Run-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-<!--
-Save your architecture workflow image as:
-docs/images/petluvia-architecture-workflow.png
--->
+<br>
 
-![PETLUVIA architecture and workflow](petluvia-architecture-workflow.png)
+[Architecture](#-architecture) •
+[Features](#-features) •
+[How It Works](#-how-it-works) •
+[Tech Stack](#-tech-stack) •
+[Structure](#-project-structure) •
+[API](#-api-reference) •
+[Setup](#-configuration) •
+[Deploy](#-deployment)
 
-The diagram shows the source and deployment flow separately from the live website and data flow.
-
----
-
-## Features
-
-- Firebase Authentication with email/password and Google sign-in.
-- Pet listings with photos, animal information, health details, and location.
-- Pet search, listing details, and a map view.
-- Pet listing management with ownership and admin access checks.
-- Private user-to-user messaging with read receipts and image/video attachments.
-- Conversations are created when the first message is sent, so opening a draft chat does not create an empty inbox entry.
-- Four AI-assisted listing tasks:
-  - **Image Agent:** suggests visible pet details from an uploaded photo.
-  - **Writer Agent:** drafts or improves a pet description.
-  - **Proofreader Agent:** checks grammar and spelling.
-  - **Translator Agent:** translates a description.
-- AI suggestions can be reviewed and edited before use.
-
-AI features depend on the backend worker and Gemini credentials being configured. Manual listing entry remains available.
+</div>
 
 ---
 
-## How the services connect
+## 🧩 Architecture
 
-### Source code and deployments
+<div align="center">
 
-1. GitHub stores the project source code.
-2. A push to the configured branch can trigger:
-   - **Vercel** to build and host the frontend from `client/`.
-   - **Google Cloud Build** to build the backend Docker image from `server/` and deploy it to **Google Cloud Run**.
-3. Vercel Dashboard manages the frontend deployment and environment configuration.
-4. Google Cloud Console manages Cloud Run, Cloud Build, IAM, Secret Manager, and backend configuration.
-5. Firebase Console manages the Firebase project and its Authentication, Firestore, and Storage services.
+![PETLUVIA architecture and workflow](main/petluvia-architecture-workflow.png)
 
-The consoles are management tools. Users interact with the website, not with the consoles.
+*Source and deployment flow, shown separately from the live website and data flow.*
+
+</div>
+
+---
+
+## ✨ Features
+
+| | Feature | What you get |
+| :---: | --- | --- |
+| 🔐 | **Sign-in** | Email/password and Google sign-in with Firebase Authentication |
+| 🐶 | **Pet listings** | Photos, animal information, health details and location |
+| 🔎 | **Discovery** | Pet search, listing details and a map view |
+| 🛡️ | **Access control** | Listing management with ownership and admin checks |
+| 💬 | **Private messaging** | Read receipts plus image and video attachments |
+| 📭 | **Clean inbox** | A conversation is created only when the first message is sent |
+
+### 🤖 AI-assisted listing tools
+
+| Agent | What it does |
+| --- | --- |
+| 📸 **Image Agent** | Suggests visible pet details from an uploaded photo |
+| ✍️ **Writer Agent** | Drafts or improves a pet description |
+| 🔍 **Proofreader Agent** | Checks grammar and spelling |
+| 🌍 **Translator Agent** | Translates a description |
+
+> [!NOTE]
+> You can review and edit every AI suggestion before using it. AI features need the backend worker and Gemini credentials to be configured. Manual listing entry is always available.
+
+---
+
+## 🔄 How It Works
 
 ### Live website and data flow
 
+```mermaid
+flowchart LR
+    U([👤 User]) --> F[React app<br/>Vercel]
+    F <--> A[Firebase Auth]
+    F <-->|API + ID token| B[Express API<br/>Cloud Run]
+    B <--> D[(Cloud Firestore)]
+    B <--> S[(Cloud Storage)]
+    B <--> W[CrewAI worker]
+    W <--> G[Gemini API]
+```
+
 1. A user opens the React website hosted on Vercel.
-2. Firebase Authentication signs in the user and issues a Firebase ID token.
-3. The frontend sends API requests and the ID token to the Express API on Cloud Run.
-4. The backend verifies the token with Firebase Admin SDK and checks authorization.
-5. The backend reads and writes pet listings and conversations in Cloud Firestore.
-6. The backend stores and serves pet photos and chat attachments using Firebase Cloud Storage.
-7. AI requests go from the frontend to the backend, then to the CrewAI worker and Gemini. Results return to the frontend for review.
+2. Firebase Authentication signs the user in and issues an ID token.
+3. The frontend sends API requests with that token to the Express API on Cloud Run.
+4. The backend verifies the token with the Firebase Admin SDK and checks authorization.
+5. Pet listings and conversations are read from and written to Cloud Firestore.
+6. Pet photos and chat attachments are stored in and served from Firebase Cloud Storage.
+7. AI requests travel through the backend to the CrewAI worker and Gemini, then return for review.
 
 Private database and conversation operations are handled by the backend.
 
----
+### Source code and deployment flow
 
-## Technology
+```mermaid
+flowchart LR
+    Dev([👩‍💻 Developer]) -->|push| GH[GitHub]
+    GH -->|client/| V[Vercel<br/>Frontend]
+    GH -->|server/| CB[Cloud Build<br/>Docker image]
+    CB --> CR[Cloud Run<br/>Backend]
+```
 
-| Area | Technology |
+| Console | Manages |
 | --- | --- |
-| Frontend framework | React |
-| Frontend language | TypeScript |
-| Frontend tooling | Vite |
-| Routing | React Router |
-| Maps | Leaflet, React Leaflet |
-| Icons | Lucide React |
-| Authentication | Firebase Authentication |
-| Backend framework | Express 5 |
-| Backend language | TypeScript |
-| Database | Cloud Firestore |
-| File storage | Firebase Cloud Storage |
-| Backend Firebase access | Firebase Admin SDK |
-| AI orchestration | CrewAI |
-| AI worker API | FastAPI |
-| Generative AI | Gemini API |
-| Container | Docker |
-| Frontend hosting | Vercel |
-| Backend hosting | Google Cloud Run |
-| Backend build and deployment | Google Cloud Build |
-| Source control | Git and GitHub |
+| **Vercel Dashboard** | Frontend deployment and environment configuration |
+| **Google Cloud Console** | Cloud Run, Cloud Build, IAM, Secret Manager and backend configuration |
+| **Firebase Console** | Authentication, Firestore and Storage |
+
+These consoles are management tools. Users only interact with the website.
 
 ---
 
-## Repository structure
+## 🧰 Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React, TypeScript, Vite, React Router |
+| **Maps and icons** | Leaflet, React Leaflet, Lucide React |
+| **Backend** | Express 5, TypeScript, Firebase Admin SDK |
+| **Data and auth** | Firebase Authentication, Cloud Firestore, Firebase Cloud Storage |
+| **AI** | CrewAI, FastAPI, Gemini API |
+| **DevOps** | Git, GitHub, Docker, Google Cloud Build |
+| **Hosting** | Vercel (frontend), Google Cloud Run (backend) |
+
+---
+
+## 📁 Project Structure
+
+<details>
+<summary><b>Click to expand the repository tree</b></summary>
 
 ```text
 petluvia/
@@ -151,9 +186,8 @@ petluvia/
 │   ├── tsconfig.json                 # Backend TypeScript configuration
 │   └── package.json                  # Backend dependencies and scripts
 │
-├── docs/
-│   └── images/
-│       └── petluvia-architecture-workflow.png
+├── main/
+│   └── petluvia-architecture-workflow.png
 ├── .github/
 │   └── workflows/ci.yml              # GitHub Actions checks
 ├── .gitignore
@@ -161,149 +195,206 @@ petluvia/
 └── README.md
 ```
 
-### Main source file responsibilities
+</details>
 
-#### Frontend
+<details>
+<summary><b>Frontend file responsibilities</b></summary>
+<br>
 
-- `client/src/App.tsx` defines page routes, shared navigation and footer, authentication UI, pet pages, map, settings, and page-level interactions.
-- `client/src/LandingPage.tsx` renders the landing page.
-- `client/src/Messages.tsx` renders the inbox and private chat interface.
-- `client/src/AppShowcase.tsx`, `WhyItMatters.tsx`, `OurSolution.tsx`, and `ReviewsSection.tsx` provide landing-page sections.
-- `client/src/lib/auth.tsx` initializes Firebase Authentication and exposes account state and auth actions to React components.
-- `client/src/lib/api.ts` defines the API request helper and shared pet data types.
-- `client/src/main.tsx` starts the React application.
-- `client/src/*.css` contains the global, landing-page, and application UI styles.
-- `client/vercel.json` configures Vercel’s frontend build output and client-side route fallback.
-- `client/vite.config.ts` configures the Vite development and production build.
-
-#### Backend
-
-- `server/src/server.ts` configures Express and starts or connects to the Python AI worker.
-- `server/src/routes/` maps API paths to controller functions.
-- `server/src/controllers/pets.controller.ts` handles pet listings and adoption requests.
-- `server/src/controllers/conversation.controller.ts` handles inbox, messages, read receipts, media, and live updates.
-- `server/src/controllers/ai.controller.ts` handles AI status and task requests.
-- `server/src/controllers/users.controller.ts` handles authenticated user avatar uploads.
-- `server/src/middleware/auth.middleware.ts` verifies Firebase ID tokens and applies access checks.
-- `server/src/middleware/error-handler.middleware.ts` formats API errors.
-- `server/src/services/firebase.service.ts` configures Firebase Admin, Firestore, and Storage access.
-- `server/src/services/pet.service.ts` manages pet listings and adoption request data.
-- `server/src/services/conversation.service.ts` manages conversations and messages.
-- `server/src/services/ai-model.service.ts` connects the Express API to the AI worker.
-- `server/src/models/pet.model.ts` defines backend pet listing types.
-- `server/ai-agents/main.py` defines the FastAPI worker and four CrewAI tasks.
-- `server/Dockerfile` builds a container with the Express backend and Python AI worker.
-
----
-
-## API overview
-
-All API paths are prefixed with `/api`.
-
-| Endpoint | Purpose |
+| File | Responsibility |
 | --- | --- |
-| `GET /pets` | Get public pet listings |
-| `GET /pets/:id` | Get one pet listing |
-| `POST /pets` | Create a listing; authentication required |
-| `PUT /pets/:id` | Update an authorized listing |
-| `DELETE /pets/:id` | Delete an authorized listing |
-| `POST /pets/adoption-requests` | Create an adoption request |
-| `GET /pets/adoption-requests` | Get adoption requests for the signed-in user |
-| `PUT /pets/adoption-requests/:requestId` | Manage an adoption request; admin access required |
-| `GET /conversations` | Get the signed-in user’s inbox |
-| `POST /conversations` | Create a conversation with its first message |
-| `GET /conversations/:conversationId` | Get a conversation the user participates in |
-| `GET /conversations/:conversationId/messages` | Get conversation messages |
-| `POST /conversations/:conversationId/messages` | Send a text message |
-| `POST /conversations/:conversationId/messages/media` | Send an image or video attachment |
-| `POST /conversations/:conversationId/messages/read` | Mark messages as read |
-| `GET /conversations/:conversationId/stream` | Stream conversation updates |
-| `GET /ai/status` | Get AI service status |
-| `POST /ai/analyze-image` | Analyze an uploaded pet image |
-| `POST /ai/write` | Draft or improve a pet description |
-| `POST /ai/proofread` | Proofread text |
-| `POST /ai/translate` | Translate a description |
-| `POST /users/me/avatar` | Upload the signed-in user’s profile image |
+| `client/src/App.tsx` | Routes, navigation, footer, auth UI, pet pages, map, settings and page interactions |
+| `client/src/LandingPage.tsx` | Landing page |
+| `client/src/Messages.tsx` | Inbox and private chat interface |
+| `client/src/AppShowcase.tsx`, `WhyItMatters.tsx`, `OurSolution.tsx`, `ReviewsSection.tsx` | Landing-page sections |
+| `client/src/lib/auth.tsx` | Firebase Auth setup, account state and auth actions |
+| `client/src/lib/api.ts` | API request helper and shared pet types |
+| `client/src/main.tsx` | Application entry point |
+| `client/src/*.css` | Global, landing-page and application styles |
+| `client/vercel.json` | Vercel build output and client-side route fallback |
+| `client/vite.config.ts` | Vite development and production build |
 
-Protected API requests use a Firebase ID token in the `Authorization: Bearer <token>` header.
+</details>
+
+<details>
+<summary><b>Backend file responsibilities</b></summary>
+<br>
+
+| File | Responsibility |
+| --- | --- |
+| `server/src/server.ts` | Configures Express and starts or connects to the Python AI worker |
+| `server/src/routes/` | Maps API paths to controllers |
+| `server/src/controllers/pets.controller.ts` | Pet listings and adoption requests |
+| `server/src/controllers/conversation.controller.ts` | Inbox, messages, read receipts, media and live updates |
+| `server/src/controllers/ai.controller.ts` | AI status and task requests |
+| `server/src/controllers/users.controller.ts` | Authenticated avatar uploads |
+| `server/src/middleware/auth.middleware.ts` | ID token verification and access checks |
+| `server/src/middleware/error-handler.middleware.ts` | API error formatting |
+| `server/src/services/firebase.service.ts` | Firebase Admin, Firestore and Storage access |
+| `server/src/services/pet.service.ts` | Pet listing and adoption request data |
+| `server/src/services/conversation.service.ts` | Conversations and messages |
+| `server/src/services/ai-model.service.ts` | Connects Express to the AI worker |
+| `server/src/models/pet.model.ts` | Pet listing types |
+| `server/ai-agents/main.py` | FastAPI worker and four CrewAI tasks |
+| `server/Dockerfile` | Container with the Express backend and Python AI worker |
+
+</details>
 
 ---
 
-## Configuration
+## 🔌 API Reference
+
+All paths are prefixed with `/api`. Protected requests send a Firebase ID token:
+
+```http
+Authorization: Bearer <token>
+```
+
+<details open>
+<summary><b>🐾 Pets and adoption</b></summary>
+<br>
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/pets` | Get public pet listings |
+| `GET` | `/pets/:id` | Get one listing |
+| `POST` | `/pets` | Create a listing (authentication required) |
+| `PUT` | `/pets/:id` | Update an authorized listing |
+| `DELETE` | `/pets/:id` | Delete an authorized listing |
+| `POST` | `/pets/adoption-requests` | Create an adoption request |
+| `GET` | `/pets/adoption-requests` | Get the signed-in user's requests |
+| `PUT` | `/pets/adoption-requests/:requestId` | Manage a request (admin only) |
+
+</details>
+
+<details>
+<summary><b>💬 Conversations</b></summary>
+<br>
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/conversations` | Get the inbox |
+| `POST` | `/conversations` | Create a conversation with its first message |
+| `GET` | `/conversations/:conversationId` | Get a conversation you participate in |
+| `GET` | `/conversations/:conversationId/messages` | Get messages |
+| `POST` | `/conversations/:conversationId/messages` | Send a text message |
+| `POST` | `/conversations/:conversationId/messages/media` | Send an image or video |
+| `POST` | `/conversations/:conversationId/messages/read` | Mark messages as read |
+| `GET` | `/conversations/:conversationId/stream` | Stream conversation updates |
+
+</details>
+
+<details>
+<summary><b>🤖 AI and users</b></summary>
+<br>
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/ai/status` | Get AI service status |
+| `POST` | `/ai/analyze-image` | Analyze a pet image |
+| `POST` | `/ai/write` | Draft or improve a description |
+| `POST` | `/ai/proofread` | Proofread text |
+| `POST` | `/ai/translate` | Translate a description |
+| `POST` | `/users/me/avatar` | Upload a profile image |
+
+</details>
+
+---
+
+## 🔧 Configuration
+
+Start from the `.env.example` files in `client/` and `server/`.
 
 ### Frontend
 
 | Variable | Purpose |
 | --- | --- |
-| `VITE_API_URL` | Backend API base URL, including `/api`. |
+| `VITE_API_URL` | Backend API base URL, including `/api` |
 
 ### Backend
 
 | Variable | Purpose |
 | --- | --- |
-| `NODE_ENV` | Runtime environment, such as `production`. |
-| `PORT` | HTTP port used by the Express service. |
-| `CORS_ORIGIN` | Allowed frontend origin or comma-separated origins. |
-| `PET_STORAGE_BACKEND` | Storage mode. Use `firestore` for production. |
-| `FIREBASE_STORAGE_BUCKET` | Firebase Storage bucket name. |
-| `GOOGLE_APPLICATION_CREDENTIALS` | Optional path to local Google credentials. Production should use a Cloud Run service account. |
-| `GEMINI_API_KEY` | Gemini credential. Keep it in a secret manager in production. |
-| `GEMINI_MODEL` | Gemini model used by the AI worker. |
-| `AI_AGENT_PORT` | Port for the Python worker. |
-| `AI_AGENT_VENV` | Python environment path used by the backend process. |
-| `AI_AGENT_SERVICE_URL` | Optional URL for a separately hosted AI worker. |
+| `NODE_ENV` | Runtime environment, such as `production` |
+| `PORT` | HTTP port for the Express service |
+| `CORS_ORIGIN` | Allowed frontend origin(s), comma-separated |
+| `PET_STORAGE_BACKEND` | Storage mode (use `firestore` in production) |
+| `FIREBASE_STORAGE_BUCKET` | Firebase Storage bucket name |
+| `GOOGLE_APPLICATION_CREDENTIALS` | Optional local credentials path. Use a service account in production |
+| `GEMINI_API_KEY` | Gemini credential. Keep it in a secret manager in production |
+| `GEMINI_MODEL` | Gemini model used by the AI worker |
+| `AI_AGENT_PORT` | Python worker port |
+| `AI_AGENT_VENV` | Python environment path used by the backend |
+| `AI_AGENT_SERVICE_URL` | Optional URL for a separately hosted AI worker |
 
 ---
 
-## Deployment overview
+## 🚀 Deployment
 
-### Vercel frontend
+### ▲ Frontend on Vercel
 
 1. Connect the GitHub repository to Vercel.
 2. Set the project root directory to `client`.
-3. Configure `VITE_API_URL` with the Cloud Run API URL ending in `/api`.
-4. Add the production site domain to Firebase Authentication’s authorized domains.
-5. Deploy the frontend.
+3. Set `VITE_API_URL` to the Cloud Run API URL ending in `/api`.
+4. Add the production domain to Firebase Authentication's authorized domains.
+5. Deploy.
 
-### Google Cloud Run backend
+### ☁️ Backend on Google Cloud Run
 
 1. Connect the GitHub repository to Cloud Build.
-2. Configure the backend build to use `server/Dockerfile`.
-3. Give the Cloud Run runtime service account the required Firestore and Storage permissions.
-4. Configure production backend variables, including `CORS_ORIGIN` and `FIREBASE_STORAGE_BUCKET`.
-5. Store `GEMINI_API_KEY` in Google Secret Manager and grant the Cloud Run service account access to that secret.
-6. Deploy the backend and confirm that Vercel points to its API URL.
+2. Configure the build to use `server/Dockerfile`.
+3. Give the Cloud Run service account the required Firestore and Storage permissions.
+4. Set production variables, including `CORS_ORIGIN` and `FIREBASE_STORAGE_BUCKET`.
+5. Store `GEMINI_API_KEY` in Secret Manager and grant the service account access to it.
+6. Deploy, then confirm that Vercel points to the backend's API URL.
 
 ---
 
-## Checks
+## ✅ Checks
 
-The project includes client lint/build scripts, backend tests and lint/build scripts, and GitHub Actions CI.
-
-From `client/`:
+GitHub Actions runs CI. To run the checks locally:
 
 ```bash
+# Frontend
+cd client
 npm run lint
 npm run build
-```
 
-From `server/`:
-
-```bash
+# Backend
+cd ../server
 npm test
 npm run lint
 npm run build
 ```
 
-AI generation calls require a configured Gemini key and are not suitable for ordinary CI runs.
+> [!IMPORTANT]
+> AI generation calls need a configured Gemini key and are not suitable for ordinary CI runs.
 
 ---
 
-## Security
+## 🔐 Security
 
-- The backend verifies Firebase ID tokens for protected operations.
-- Pet listing changes are checked against listing ownership and admin access.
-- Conversation requests check that the signed-in user is a participant.
-- Gemini credentials belong on the backend and should be supplied through Secret Manager in production.
-- Never commit `.env` files, service-account files, private keys, or credentials.
-- Firestore stores listing and conversation data. Firebase Cloud Storage stores uploaded media.
+- ✔️ Firebase ID tokens are verified for protected operations.
+- ✔️ Listing changes are checked against ownership and admin access.
+- ✔️ Conversation requests confirm the user is a participant.
+- ✔️ Gemini credentials stay on the backend, supplied through Secret Manager in production.
+- ✔️ Listing and conversation data live in Firestore, and media in Cloud Storage.
+
+> [!WARNING]
+> Never commit `.env` files, service-account files, private keys or credentials.
+
+---
+
+## 📄 License
+
+See [LICENSE](LICENSE) for details.
+
+<div align="center">
+
+---
+
+**Made with 🧡 for every paw looking for a home.**
+
+⭐ *If you like PETLUVIA, give the repo a star!*
+
+</div>
