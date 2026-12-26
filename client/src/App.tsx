@@ -23,6 +23,7 @@ function App() {
           <Route path="/pet/add" element={<AddPetPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/messages" element={<InboxPage />} />
+          <Route path="/messages/draft/:petId" element={<ConversationPage />} />
           <Route path="/messages/:conversationId" element={<ConversationPage />} />
         </Route>
       </Route>
@@ -640,7 +641,7 @@ function PetListPage() {
   const filtered = useMemo(() => [...pets].sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0)).filter(p => (animal === 'all' || p.animalType === animal) && (gender === 'all' || p.gender === gender)), [pets, animal, gender]);
   async function messageOwner(pet: Pet) {
     if (!user) { navigate('/login', { state: { from: { pathname: `/pet/${pet.id}` } } }); return; }
-    try { const conversation = await api<{ id: string }>('/conversations', { method: 'POST', body: JSON.stringify({ petId: pet.id }) }); navigate(`/messages/${encodeURIComponent(conversation.id)}`); }
+    try { navigate(`/messages/draft/${encodeURIComponent(pet.id)}`); }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not open a conversation.'); }
   }
 
@@ -723,7 +724,7 @@ function PetDetailPage() {
   useEffect(() => { void load(); }, [id]);
   async function messageOwner() {
     if (!user) { navigate('/login', { state: { from: { pathname: `/pet/${id}` } } }); return; }
-    try { const conversation = await api<{ id: string }>('/conversations', { method: 'POST', body: JSON.stringify({ petId: id }) }); navigate(`/messages/${encodeURIComponent(conversation.id)}`); }
+    try { navigate(`/messages/draft/${encodeURIComponent(id)}`); }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not open a conversation.'); }
   }
   async function translate(target: string) { setLanguage(target); if (target === 'en' || !pet) { setDescription(pet?.description ?? ''); return; } setTranslating(true); try { const result = await api<{ translated: string }>('/ai/translate', { method: 'POST', body: JSON.stringify({ text: pet.description, sourceLanguage: 'en', targetLanguage: target }) }, false); setDescription(result.translated); } catch (cause) { setError(cause instanceof Error ? cause.message : 'Translation failed.'); setDescription(pet.description); setLanguage('en'); } finally { setTranslating(false); } }

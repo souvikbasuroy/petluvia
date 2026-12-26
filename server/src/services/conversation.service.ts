@@ -11,6 +11,7 @@ export interface Conversation {
   participants: Record<string, { name: string }>; updatedAt: number;
   lastMessage?: { text: string; senderId: string; createdAt: number };
 }
+export interface StartedConversation { conversation: Conversation; message: ChatMessage }
 
 const mapConversation = (doc: QueryDocumentSnapshot): Conversation => ({ id: doc.id, ...doc.data() } as Conversation);
 const publicMessage = (doc: QueryDocumentSnapshot): ChatMessage => {
@@ -25,7 +26,9 @@ export class ConversationService {
   private readonly collection = this.firestore.collection('conversations');
   private readonly pets = new PetService();
 
-  async start(petId: string, requester: ChatUser): Promise<Conversation> {
+  async start(petId: string, requester: ChatUser, text: string): Promise<StartedConversation> {
+    const clean = text.trim();
+    if (!clean || clean.length > 2000) throw new Error('Your first message must contain 1 to 2000 characters');
     const pet = await this.pets.getPetById(petId);
     if (!pet.ownerId) throw new Error('This listing does not have a contactable owner yet');
     if (pet.ownerId === requester.uid) throw new Error('You cannot start a conversation with yourself');
@@ -33,6 +36,7 @@ export class ConversationService {
     const participantIds = [ownerId, requester.uid].sort();
     const id = createHash('sha256').update(`${petId}:${participantIds.join(':')}`).digest('hex');
     const ref = this.collection.doc(id);
+    const message: ChatMessage = { id: this.firestore.collection('_messageIds').doc().id, senderId: requester.uid, senderName: requester.name, text: clean, createdAt: Date.now(), readBy: [requester.uid] };
     await this.firestore.runTransaction(async transaction => {
       const existing = await transaction.get(ref);
       if (!existing.exists) {
@@ -42,17 +46,22 @@ export class ConversationService {
             [ownerId]: { name: pet.ownerName || 'Pet owner' },
             [requester.uid]: { name: requester.name },
           },
-          updatedAt: Date.now(),
+          updatedAt: message.createdAt,
+          lastMessage: { text: clean, senderId: requester.uid, createdAt: message.createdAt },
         });
+      } else {
+        transaction.update(ref, { updatedAt: message.createdAt, lastMessage: { text: clean, senderId: requester.uid, createdAt: message.createdAt } });
       }
+      transaction.create(ref.collection('messages').doc(message.id), message);
     });
     const snapshot = await ref.get();
-    return { id: snapshot.id, ...snapshot.data() } as Conversation;
+    return { conversation: { id: snapshot.id, ...snapshot.data() } as Conversation, message };
   }
 
   async list(uid: string): Promise<Conversation[]> {
     const snapshot = await this.collection.where('participantIds', 'array-contains', uid).get();
-    return snapshot.docs.map(mapConversation).sort((a, b) => b.updatedAt - a.updatedAt);
+    // Hide legacy empty threads created before conversations were started by the first message.
+    return snapshot.docs.map(mapConversation).filter(conversation => !!conversation.lastMessage).sort((a, b) => b.updatedAt - a.updatedAt);
   }
 
   async get(id: string, uid: string): Promise<Conversation | null> {

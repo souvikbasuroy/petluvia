@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Download, ImagePlus, LockKeyhole, MapPin, MessageCircle, Send, ShieldCheck, Smile, X } from 'lucide-react';
-import { API_BASE, api } from './lib/api';
+import { API_BASE, api, type Pet } from './lib/api';
 import { firebaseAuth, useAuth } from './lib/auth';
 
 interface Conversation {
@@ -96,7 +96,7 @@ function ChatAttachment({ conversationId, message }: { conversationId: string; m
 }
 
 export function ConversationPage() {
-  const { conversationId = '' } = useParams();
+  const { conversationId = '', petId } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [conversation, setConversation] = useState<Conversation | null>(null);
@@ -108,7 +108,6 @@ export function ConversationPage() {
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
   const historyRef = useRef<HTMLDivElement>(null);
-  const endRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const shouldAutoScrollRef = useRef(true);
   const prevMessageCountRef = useRef(0);
@@ -116,6 +115,22 @@ export function ConversationPage() {
     let active = true;
     const controller = new AbortController();
     const id = conversationId;
+    if (!id && petId) {
+      setConversation(null); setMessages([]); setError(''); setLive(false);
+      void api<Pet>(`/pets/${encodeURIComponent(petId)}`, {}, false).then(pet => {
+        if (!active) return;
+        if (!pet.ownerId) throw new Error('This listing does not have a contactable owner yet');
+        if (pet.ownerId === user?.uid) throw new Error('You cannot start a conversation with yourself');
+        setConversation({
+          id: '', petId: pet.id, petName: pet.name, petImageUrl: pet.imageUrl,
+          participantIds: [pet.ownerId, user?.uid ?? ''].filter(Boolean),
+          participants: { [pet.ownerId]: { name: pet.ownerName || 'Pet owner' }, ...(user ? { [user.uid]: { name: user.name } } : {}) },
+          updatedAt: Date.now(),
+        });
+      }).catch(cause => { if (active) setError(cause instanceof Error ? cause.message : 'Could not prepare this conversation'); });
+      return () => { active = false; controller.abort(); };
+    }
+    if (!id) { setError('Conversation not found'); return () => { active = false; controller.abort(); }; }
     const markRead = () => { void api(`/conversations/${encodeURIComponent(id)}/messages/read`, { method: 'POST' }).catch(() => undefined); };
     void Promise.all([api<Conversation>(`/conversations/${encodeURIComponent(id)}`), api<ChatMessage[]>(`/conversations/${encodeURIComponent(id)}/messages`)]).then(([info, history]) => {
       if (!active) return;
@@ -141,7 +156,7 @@ export function ConversationPage() {
       }).catch(cause => { if (active && !controller.signal.aborted) { setLive(false); setError(cause instanceof Error ? cause.message : 'Live chat disconnected'); } });
     }).catch(cause => { if (active) setError(cause instanceof Error ? cause.message : 'Conversation not found'); });
     return () => { active = false; controller.abort(); };
-  }, [conversationId, user?.uid]);
+  }, [conversationId, petId, user?.uid]);
 
   useEffect(() => {
     shouldAutoScrollRef.current = true;
@@ -168,16 +183,28 @@ export function ConversationPage() {
 
   async function submit(event: FormEvent) {
     event.preventDefault(); const clean = text.trim(); if ((!clean && !attachment) || sending) return;
+    if (!conversationId && !clean) { setError('Write a message before starting this conversation.'); return; }
     setSending(true); setError('');
     try {
-      let sent: ChatMessage;
-      if (attachment) {
-        const body = new FormData(); body.append('file', attachment, attachment.name); body.append('text', clean);
-        sent = await api<ChatMessage>(`/conversations/${encodeURIComponent(conversationId)}/messages/media`, { method: 'POST', body });
-      } else {
-        sent = await api<ChatMessage>(`/conversations/${encodeURIComponent(conversationId)}/messages`, { method: 'POST', body: JSON.stringify({ text: clean }) });
+      let activeConversationId = conversationId;
+      if (!activeConversationId) {
+        const started = await api<{ conversation: Conversation; message: ChatMessage }>('/conversations', {
+          method: 'POST', body: JSON.stringify({ petId, text: clean }),
+        });
+        activeConversationId = started.conversation.id;
+        setConversation(started.conversation);
+        setMessages([started.message]);
+        shouldAutoScrollRef.current = true;
+        navigate(`/messages/${encodeURIComponent(activeConversationId)}`, { replace: true });
       }
-      setMessages(current => current.some(message => message.id === sent.id) ? current : [...current, sent]);
+      if (attachment) {
+        const body = new FormData(); body.append('file', attachment, attachment.name); body.append('text', conversationId ? clean : '');
+        const sent = await api<ChatMessage>(`/conversations/${encodeURIComponent(activeConversationId)}/messages/media`, { method: 'POST', body });
+        setMessages(current => current.some(message => message.id === sent.id) ? current : [...current, sent]);
+      } else if (conversationId) {
+        const sent = await api<ChatMessage>(`/conversations/${encodeURIComponent(activeConversationId)}/messages`, { method: 'POST', body: JSON.stringify({ text: clean }) });
+        setMessages(current => current.some(message => message.id === sent.id) ? current : [...current, sent]);
+      }
       shouldAutoScrollRef.current = true;
       setText(''); setAttachment(null); setEmojiOpen(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -223,7 +250,7 @@ export function ConversationPage() {
                   <div className="chat-message-meta"><time>{new Date(message.createdAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time>{message.senderId === user?.uid && <span className={`chat-receipt ${message.readBy?.includes(otherId) ? 'chat-receipt-seen' : ''}`} aria-label={message.readBy?.includes(otherId) ? 'Seen' : 'Sent'}>{message.readBy?.includes(otherId) ? '\u2713\u2713 Seen' : '\u2713 Sent'}</span>}</div>
                 </article>
               </Fragment>;
-            })}<div ref={endRef} /></div>
+            })}</div>
             
           </div>
           <div className="chat-composer-region">
@@ -240,9 +267,9 @@ export function ConversationPage() {
                 <label className="sr-only" htmlFor="chat-text">Your message</label>
                 <textarea id="chat-text" rows={1} maxLength={2000} value={text} onChange={event => setText(event.target.value)} placeholder={`Message ${otherName} about ${conversation.petName}`} />
               </div>
-              <button className="primary-button chat-send-btn" disabled={sending || (!text.trim() && !attachment)} aria-label="Send message">{sending ? 'Sending…' : <><Send size={17} strokeWidth={2.4} /><span>Send</span></>}</button>
+              <button className="primary-button chat-send-btn" disabled={sending || (!text.trim() && (!attachment || !conversationId))} aria-label="Send message">{sending ? 'Sending…' : <><Send size={17} strokeWidth={2.4} /><span>Send</span></>}</button>
             </form>
-            <p className="chat-privacy-hint"><LockKeyhole size={12} /> Your conversation is visible only to its participants.</p>
+            <p className="chat-privacy-hint"><LockKeyhole size={12} /> {!conversationId ? 'The owner will see this private chat only after you send your first message.' : 'Your conversation is visible only to its participants.'}</p>
           </div>
         </section>
       </div> : <section className="chat-glow-inner chat-unavailable"><h2>Conversation unavailable</h2><p>{error}</p><button className="outline-button" onClick={() => navigate('/messages')}>Return to inbox</button></section>}

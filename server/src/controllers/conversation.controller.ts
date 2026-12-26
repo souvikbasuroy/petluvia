@@ -11,12 +11,14 @@ export async function startConversation(req: Request, res: Response): Promise<vo
   try {
     const petId = typeof req.body?.petId === 'string' ? req.body.petId.trim() : '';
     if (!petId) { res.status(400).json({ success: false, error: 'Pet ID is required' }); return; }
-    const data = await service().start(petId, userFor(req));
+    const text = typeof req.body?.text === 'string' ? req.body.text : '';
+    if (!text.trim()) { res.status(400).json({ success: false, error: 'Write a message before starting this conversation' }); return; }
+    const data = await service().start(petId, userFor(req), text);
     res.status(200).json({ success: true, data });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Could not start conversation';
     if (/not found/i.test(message)) { res.status(404).json({ success: false, error: 'Pet or conversation was not found' }); return; }
-    if (message.includes('does not have a contactable owner') || message.includes('cannot start a conversation')) {
+    if (message.includes('does not have a contactable owner') || message.includes('cannot start a conversation') || message.includes('first message must contain')) {
       res.status(400).json({ success: false, error: message });
       return;
     }
