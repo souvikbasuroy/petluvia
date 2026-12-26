@@ -1,11 +1,14 @@
 <div align="center">
 
-# 🐾 PETLUVIA
+<img src="client/public/assets/images/PetLuvia__A_Little_Love_cd312681.png" alt="PETLUVIA logo" width="70">
 
-### *Every little life deserves a big love.*
+<h1>PETLUVIA</h1>
 
-A full-stack pet adoption and rehoming platform connecting pet owners,<br>
-adopters, rescuers, volunteers and shelters.
+<h3><em>Every little life deserves a big love.</em></h3>
+
+<p><b>🏡 Adopt</b> &nbsp;•&nbsp; <b>🤝 Rehome</b> &nbsp;•&nbsp; <b>💬 Connect</b></p>
+
+<p><sub>Bringing pet owners, adopters, rescuers, volunteers and shelters together.</sub></p>
 
 <br>
 
