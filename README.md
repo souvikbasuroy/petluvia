@@ -20,7 +20,7 @@ Save your architecture workflow image as:
 docs/images/petluvia-architecture-workflow.png
 -->
 
-![PETLUVIA architecture and workflow](docs/images/petluvia-architecture-workflow.png)
+![PETLUVIA architecture and workflow](petluvia-architecture-workflow.png)
 
 The diagram shows the source and deployment flow separately from the live website and data flow.
 
