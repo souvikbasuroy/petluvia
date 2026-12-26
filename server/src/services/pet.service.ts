@@ -51,21 +51,24 @@ export class PetService {
   async getAllPets(): Promise<Pet[]> {
     if (this.useFirestore) {
       const snapshot = await this.firestore.collection('pets').get();
-      return snapshot.docs.map(document => document.data() as Pet);
+      return snapshot.docs.map(document => {
+        const data = document.data() as Pet;
+        return { ...data, createdAt: data.createdAt ?? document.createTime.toMillis() };
+      }).sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0));
     }
-    return this.readPets();
+    return (await this.readPets()).sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0));
   }
 
   async addPet(petData: CreatePetDto): Promise<Pet> {
     if (this.useFirestore) {
       const document = this.firestore.collection('pets').doc();
-      const newPet: Pet = { ...petData, description: petData.description ?? '', id: document.id };
+      const newPet: Pet = { ...petData, description: petData.description ?? '', id: document.id, createdAt: Date.now() };
       await document.set(newPet);
       return newPet;
     }
     return this.enqueueWrite(async () => {
       const pets = await this.readPets();
-      const newPet: Pet = { ...petData, description: petData.description ?? '', id: this.generateId(pets) };
+      const newPet: Pet = { ...petData, description: petData.description ?? '', id: this.generateId(pets), createdAt: Date.now() };
       pets.push(newPet);
       await this.writePets(pets);
       return newPet;

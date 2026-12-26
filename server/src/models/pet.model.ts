@@ -48,6 +48,7 @@ export interface Pet {
   ownerId?: string;
   ownerName?: string;
   ownerEmail?: string;
+  createdAt?: number;
 }
 
 export interface CreatePetDto {

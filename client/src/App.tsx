@@ -42,6 +42,10 @@ function NavigationLoadingOverlay() {
   const hideTimerRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  useEffect(() => {
     const showBriefly = () => {
       setVisible(true);
       window.clearTimeout(hideTimerRef.current);
@@ -127,7 +131,7 @@ function SiteLayout() {
 export function SiteHeader() {
   const { user } = useAuth();
   return <header className="site-nav app-site-nav">
-    <Link to="/" className="brand-link" aria-label="PETLUVIA Home">
+    <Link to="/" target="_blank" rel="noopener noreferrer" className="brand-link" aria-label="PETLUVIA Home (opens in a new tab)">
       <img
         src="/assets/images/PetLuvia__A_Little_Love_cd312681.png"
         alt="PETLUVIA logo"
@@ -140,14 +144,14 @@ export function SiteHeader() {
       </span>
     </Link>
     <nav className="nav-links" aria-label="Main navigation">
-      <NavLink to="/" end className="nav-link"><Home size={15} aria-hidden="true" /><span>Home</span></NavLink>
-      <NavLink to="/pet/list" className="nav-link"><PawPrint size={15} aria-hidden="true" /><span>Find a Pet</span></NavLink>
-      <NavLink to="/pet/add" className="nav-link"><Plus size={15} aria-hidden="true" /><span>Add a Pet</span></NavLink>
-      <NavLink to="/map" className="nav-link"><MapPin size={15} aria-hidden="true" /><span>Pet Map</span></NavLink>
-      {user && <NavLink to="/messages" className="nav-link nav-messages-link"><MessageCircle size={15} aria-hidden="true" /><span>Messages</span></NavLink>}
+      <NavLink to="/" end target="_blank" rel="noopener noreferrer" className="nav-link"><Home size={15} aria-hidden="true" /><span>Home</span></NavLink>
+      <NavLink to="/pet/list" target="_blank" rel="noopener noreferrer" className="nav-link"><PawPrint size={15} aria-hidden="true" /><span>Find a Pet</span></NavLink>
+      <NavLink to="/pet/add" target="_blank" rel="noopener noreferrer" className="nav-link"><Plus size={15} aria-hidden="true" /><span>Add a Pet</span></NavLink>
+      <NavLink to="/map" target="_blank" rel="noopener noreferrer" className="nav-link"><MapPin size={15} aria-hidden="true" /><span>Pet Map</span></NavLink>
+      {user && <NavLink to="/messages" target="_blank" rel="noopener noreferrer" className="nav-link nav-messages-link"><MessageCircle size={15} aria-hidden="true" /><span>Messages</span></NavLink>}
     </nav>
     <div className="nav-right-cluster">
-      {user && <NavLink to="/settings" className="nav-settings-button" aria-label="Settings" title="Settings"><Settings size={17} aria-hidden="true" /><span>Settings</span></NavLink>}
+      {user && <NavLink to="/settings" target="_blank" rel="noopener noreferrer" className="nav-settings-button" aria-label="Settings" title="Settings"><Settings size={17} aria-hidden="true" /><span>Settings</span></NavLink>}
       <UserWidget />
     </div>
   </header>;
@@ -172,12 +176,12 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Explore PETLUVIA" className="flex flex-col gap-3.5 lg:col-span-4 lg:border-l lg:border-white/12 lg:pl-10">
           <span className="font-display text-xs font-bold uppercase tracking-[0.16em] text-[#007f80]">Explore</span>
-          <a href="/#top" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Home</span></a>
-          <a href="/#why-it-matters" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Why It Matters</span></a>
-          <a href="/#our-solution" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Our Solution</span></a>
-          <Link to="/pet/list" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Find a Pet</span></Link>
-          <Link to="/pet/add" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Add a Pet</span></Link>
-          <Link to="/map" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Pet Map</span></Link>
+      <a href="/#top" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Home</span></a>
+          <a href="/#why-it-matters" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Why It Matters</span></a>
+          <a href="/#our-solution" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Our Solution</span></a>
+          <Link to="/pet/list" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Find a Pet</span></Link>
+          <Link to="/pet/add" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Add a Pet</span></Link>
+          <Link to="/map" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Pet Map</span></Link>
         </nav>
         <div className="footer-3d-creator lg:col-span-3">
           <p className="footer-3d-eyebrow">Created by</p>
@@ -203,7 +207,7 @@ function UserWidget() {
   const { user, logout } = useAuth();
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [logoutBusy, setLogoutBusy] = useState(false);
-  if (!user) return <Link className="app-login-link" to="/login">Log in</Link>;
+  if (!user) return <Link className="app-login-link" to="/login" target="_blank" rel="noopener noreferrer">Log in</Link>;
   async function handleConfirmLogout() {
     setLogoutBusy(true);
     try { await logout(); setConfirmLogout(false); }
@@ -299,7 +303,6 @@ function SettingsPage() {
 function AuthPage() {
   const { user, login, register, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
   const [registering, setRegistering] = useState(false);
   const [name, setName] = useState('');
   const [city, setCity] = useState('');
@@ -307,7 +310,7 @@ function AuthPage() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const from = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname || '/pet/list';
+  const from = '/pet/list';
   if (user) return <Navigate to={from} replace />;
 
   async function submit(event: FormEvent) {
@@ -348,8 +351,8 @@ function AuthPage() {
         </div>
         <form onSubmit={submit} className="form-stack">
           {registering && <><label>Full name<input autoComplete="name" value={name} onChange={e => setName(e.target.value)} required minLength={2} /></label><label>City or location<input autoComplete="address-level2" value={city} onChange={e => setCity(e.target.value)} required /></label></>}
-          <label>Email<input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required /></label>
-          <label>Password<input type="password" autoComplete={registering ? 'new-password' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} required minLength={6} /></label>
+          <label>Email<input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="you@gmail.com" /></label>
+          <label>Password<input type="password" autoComplete={registering ? 'new-password' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} required minLength={6} pattern={registering ? '(?=.*\\d)(?=.*[^A-Za-z0-9]).{6,}' : undefined} title={registering ? 'Use at least 6 characters, including a number and a special symbol.' : 'Enter your password.'} />{registering && <small className="auth-password-hint">At least 6 characters, with a number and a special symbol.</small>}</label>
           {error && <p role="alert" className="form-error">{error}</p>}
           <button className="primary-button wide-button auth-submit" disabled={busy}>{busy ? 'Please wait…' : registering ? 'Create account' : 'Log in'}</button>
         </form>
@@ -634,7 +637,7 @@ function PetListPage() {
     finally { setLoading(false); }
   }
   useEffect(() => { void refresh(); }, []);
-  const filtered = useMemo(() => pets.filter(p => (animal === 'all' || p.animalType === animal) && (gender === 'all' || p.gender === gender)), [pets, animal, gender]);
+  const filtered = useMemo(() => [...pets].sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0)).filter(p => (animal === 'all' || p.animalType === animal) && (gender === 'all' || p.gender === gender)), [pets, animal, gender]);
   async function messageOwner(pet: Pet) {
     if (!user) { navigate('/login', { state: { from: { pathname: `/pet/${pet.id}` } } }); return; }
     try { const conversation = await api<{ id: string }>('/conversations', { method: 'POST', body: JSON.stringify({ petId: pet.id }) }); navigate(`/messages/${encodeURIComponent(conversation.id)}`); }

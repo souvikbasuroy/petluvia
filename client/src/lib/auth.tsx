@@ -15,6 +15,19 @@ const firebaseConfig = {
 export const firebaseAuth = getAuth(getApps()[0] ?? initializeApp(firebaseConfig));
 const ADMIN_EMAIL = 'souvikbasuroy1@gmail.com';
 
+function validateGmailAddress(email: string): string {
+  const normalized = email.trim();
+  if (!/^[^\s@]+@gmail\.com$/i.test(normalized)) throw new Error('Use a valid Gmail address ending in @gmail.com.');
+  return normalized;
+}
+
+function validateNewPassword(password: string): void {
+  if (password.length < 6) throw new Error('Password must be at least 6 characters long.');
+  if (!/\d/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
+    throw new Error('Password must include at least one number and one special character.');
+  }
+}
+
 export interface AppUser {
   uid: string;
   email: string;
@@ -42,12 +55,13 @@ function profileFor(firebaseUser: FirebaseUser): AppUser {
   const email = firebaseUser.email ?? '';
   const isAdmin = firebaseUser.emailVerified && email.toLowerCase() === ADMIN_EMAIL;
   const stored = localStorage.getItem(`petluvia-profile-${firebaseUser.uid}`);
+  let savedProfile: Partial<AppUser> = {};
   let location = '';
-  try { location = stored ? (JSON.parse(stored) as Partial<AppUser>).location ?? '' : ''; } catch { location = ''; }
+  try { savedProfile = stored ? JSON.parse(stored) as Partial<AppUser> : {}; location = savedProfile.location ?? ''; } catch { location = ''; }
   return {
     uid: firebaseUser.uid,
     email,
-    name: isAdmin ? 'Souvik Basu Roy' : firebaseUser.displayName || email.split('@')[0],
+    name: isAdmin ? 'Souvik Basu Roy' : savedProfile.name?.trim() || firebaseUser.displayName || email.split('@')[0],
     location: isAdmin ? 'Kolkata, West Bengal' : location,
     role: isAdmin ? 'admin' : 'user',
     avatarUrl: firebaseUser.photoURL ?? undefined,
@@ -66,20 +80,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user,
     loading,
     async login(email, password) {
-      const credential = await signInWithEmailAndPassword(firebaseAuth, email.trim(), password);
+      const credential = await signInWithEmailAndPassword(firebaseAuth, validateGmailAddress(email), password);
       setFirebaseUser(credential.user);
     },
     async register(name, email, password, location) {
-      const credential = await createUserWithEmailAndPassword(firebaseAuth, email.trim(), password);
-      await updateProfile(credential.user, { displayName: name.trim() });
+      const normalizedName = name.trim();
+      const normalizedLocation = location.trim();
+      if (normalizedName.length < 2) throw new Error('Enter your full name.');
+      if (!normalizedLocation) throw new Error('Enter your city or location.');
+      validateNewPassword(password);
+      const credential = await createUserWithEmailAndPassword(firebaseAuth, validateGmailAddress(email), password);
+      await updateProfile(credential.user, { displayName: normalizedName });
       await credential.user.getIdToken(true);
       const resolved = profileFor(credential.user);
-      const saved = { ...resolved, location: resolved.role === 'admin' ? resolved.location : location.trim() };
+      const saved = { ...resolved, name: resolved.role === 'admin' ? resolved.name : normalizedName, location: resolved.role === 'admin' ? resolved.location : normalizedLocation };
       localStorage.setItem(`petluvia-profile-${credential.user.uid}`, JSON.stringify(saved));
       setFirebaseUser(credential.user);
     },
     async loginWithGoogle() {
       const result = await signInWithPopup(firebaseAuth, new GoogleAuthProvider());
+      if (!result.user.email || !/^[^\s@]+@gmail\.com$/i.test(result.user.email)) {
+        await signOut(firebaseAuth);
+        throw new Error('Use a Google account with a Gmail address ending in @gmail.com.');
+      }
       setFirebaseUser(result.user);
     },
     async updateAccountProfile(name, location, avatarUrl) {
@@ -91,7 +114,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         ...(avatarUrl ? { photoURL: avatarUrl } : {})
       });
       const resolved = profileFor(current);
-      const saved = { ...resolved, location: isAdmin ? 'Kolkata, West Bengal' : location.trim() };
+      const saved = { ...resolved, name: isAdmin ? 'Souvik Basu Roy' : name.trim(), location: isAdmin ? 'Kolkata, West Bengal' : location.trim() };
       localStorage.setItem(`petluvia-profile-${current.uid}`, JSON.stringify(saved));
       setFirebaseUser(current);
       setProfileVersion(version => version + 1);
