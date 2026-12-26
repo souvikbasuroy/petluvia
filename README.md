@@ -40,7 +40,7 @@ adopters, rescuers, volunteers and shelters.
 
 <div align="center">
 
-![PETLUVIA architecture and workflow](main/petluvia-architecture-workflow.png)
+![PETLUVIA architecture and workflow](petluvia-architecture-workflow.png)
 
 *Source and deployment flow, shown separately from the live website and data flow.*
 
