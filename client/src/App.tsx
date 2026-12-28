@@ -146,13 +146,13 @@ export function SiteHeader() {
     </Link>
     <nav className="nav-links" aria-label="Main navigation">
       <NavLink to="/" end target="_blank" rel="noopener noreferrer" className="nav-link"><Home size={15} aria-hidden="true" /><span>Home</span></NavLink>
-      <NavLink to="/pet/list" target="_blank" rel="noopener noreferrer" className="nav-link"><PawPrint size={15} aria-hidden="true" /><span>Find a Pet</span></NavLink>
-      <NavLink to="/pet/add" target="_blank" rel="noopener noreferrer" className="nav-link"><Plus size={15} aria-hidden="true" /><span>Add a Pet</span></NavLink>
-      <NavLink to="/map" target="_blank" rel="noopener noreferrer" className="nav-link"><MapPin size={15} aria-hidden="true" /><span>Pet Map</span></NavLink>
-      {user && <NavLink to="/messages" target="_blank" rel="noopener noreferrer" className="nav-link nav-messages-link"><MessageCircle size={15} aria-hidden="true" /><span>Messages</span></NavLink>}
+      <NavLink to="/pet/list" className="nav-link"><PawPrint size={15} aria-hidden="true" /><span>Find a Pet</span></NavLink>
+      <NavLink to="/pet/add" className="nav-link"><Plus size={15} aria-hidden="true" /><span>Add a Pet</span></NavLink>
+      <NavLink to="/map" className="nav-link"><MapPin size={15} aria-hidden="true" /><span>Pet Map</span></NavLink>
+      {user && <NavLink to="/messages" className="nav-link nav-messages-link"><MessageCircle size={15} aria-hidden="true" /><span>Messages</span></NavLink>}
     </nav>
     <div className="nav-right-cluster">
-      {user && <NavLink to="/settings" target="_blank" rel="noopener noreferrer" className="nav-settings-button" aria-label="Settings" title="Settings"><Settings size={17} aria-hidden="true" /><span>Settings</span></NavLink>}
+      {user && <NavLink to="/settings" className="nav-settings-button" aria-label="Settings" title="Settings"><Settings size={17} aria-hidden="true" /><span>Settings</span></NavLink>}
       <UserWidget />
     </div>
   </header>;
@@ -180,9 +180,9 @@ export function SiteFooter() {
       <a href="/#top" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Home</span></a>
           <a href="/#why-it-matters" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Why It Matters</span></a>
           <a href="/#our-solution" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Our Solution</span></a>
-          <Link to="/pet/list" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Find a Pet</span></Link>
-          <Link to="/pet/add" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Add a Pet</span></Link>
-          <Link to="/map" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Pet Map</span></Link>
+          <Link to="/pet/list" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Find a Pet</span></Link>
+          <Link to="/pet/add" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Add a Pet</span></Link>
+          <Link to="/map" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Pet Map</span></Link>
         </nav>
         <div className="footer-3d-creator lg:col-span-3">
           <p className="footer-3d-eyebrow">Created by</p>
@@ -208,7 +208,7 @@ function UserWidget() {
   const { user, logout } = useAuth();
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [logoutBusy, setLogoutBusy] = useState(false);
-  if (!user) return <Link className="app-login-link" to="/login" target="_blank" rel="noopener noreferrer">Log in</Link>;
+  if (!user) return <Link className="app-login-link" to="/login">Log in</Link>;
   async function handleConfirmLogout() {
     setLogoutBusy(true);
     try { await logout(); setConfirmLogout(false); }
@@ -341,10 +341,10 @@ function AuthPage() {
     </section>
     <section className="auth-panel">
       <div className="auth-card">
-        <Link to="/" className="auth-form-logo-link" aria-label="PETLUVIA home">
+        <Link to="/" className="auth-form-logo-link" target="_blank" rel="noopener noreferrer" aria-label="PETLUVIA home (opens in a new tab)">
           <img className="auth-form-logo" src="/assets/images/PetLuvia__A_Little_Love_cd312681.png" alt="PETLUVIA logo" />
         </Link>
-        <Link to="/" className="auth-back"><ArrowLeft size={18} /> Back to home</Link>
+        <Link to="/" target="_blank" rel="noopener noreferrer" className="auth-back"><ArrowLeft size={18} /> Back to home</Link>
         <div className="auth-heading">
           <p className="eyebrow">A new friend is waiting</p>
           <h1>{registering ? 'Create your account' : 'Welcome back'}</h1>
