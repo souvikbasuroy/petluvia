@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Download, ImagePlus, LockKeyhole, MapPin, MessageCircle, Send, ShieldCheck, Smile, X } from 'lucide-react';
 import { API_BASE, api, type Pet } from './lib/api';
 import { firebaseAuth, useAuth } from './lib/auth';
+import { optimizePetImage } from './lib/image-optimization';
 
 interface Conversation {
   id: string; petId: string; petName: string; petImageUrl: string; participantIds: string[];
@@ -198,7 +199,8 @@ export function ConversationPage() {
         navigate(`/messages/${encodeURIComponent(activeConversationId)}`, { replace: true });
       }
       if (attachment) {
-        const body = new FormData(); body.append('file', attachment, attachment.name); body.append('text', conversationId ? clean : '');
+        const uploadFile = attachment.type.startsWith('image/') ? await optimizePetImage(attachment) : attachment;
+        const body = new FormData(); body.append('file', uploadFile, uploadFile.name); body.append('text', conversationId ? clean : '');
         const sent = await api<ChatMessage>(`/conversations/${encodeURIComponent(activeConversationId)}/messages/media`, { method: 'POST', body });
         setMessages(current => current.some(message => message.id === sent.id) ? current : [...current, sent]);
       } else if (conversationId) {

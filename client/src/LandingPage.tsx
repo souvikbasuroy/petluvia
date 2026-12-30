@@ -219,7 +219,7 @@ export default function LandingPage({ onAdopt }: { onAdopt: () => void }) {
       <header className="site-nav landing-site-nav">
         <a className="brand-link" href="#top" aria-label="PETLUVIA Home">
           <img
-            src="/assets/images/PetLuvia__A_Little_Love_cd312681.png"
+            src="/assets/images/PetLuvia__A_Little_Love_cd312681.webp"
             alt="PETLUVIA logo"
             className="brand-logo"
             referrerPolicy="no-referrer"
@@ -400,7 +400,7 @@ export default function LandingPage({ onAdopt }: { onAdopt: () => void }) {
               >
                 <span className="footer-3d-logo-tile grid h-16 w-16 shrink-0 place-items-center p-1.5">
                   <img
-                    src="/assets/images/PetLuvia__A_Little_Love_cd312681.png"
+                    src="/assets/images/PetLuvia__A_Little_Love_cd312681.webp"
                     alt="PETLUVIA logo"
                     className="h-full w-full object-contain mix-blend-multiply"
                     referrerPolicy="no-referrer"

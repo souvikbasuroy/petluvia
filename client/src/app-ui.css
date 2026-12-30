@@ -476,14 +476,14 @@
 .page-hero-pets {
   background:
     linear-gradient(95deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.28) 42%, rgba(255, 255, 255, 0.02) 100%) padding-box,
-    url('/assets/images/Pastel%20Seagulls%20Above%20Dreamy%20Clouds.png') center / cover no-repeat padding-box,
+    url('/assets/images/Pastel%20Seagulls%20Above%20Dreamy%20Clouds.webp') center / cover no-repeat padding-box,
     linear-gradient(130deg, #00d4d4 0%, #009c9c 35%, #ff5c80 72%, #ff1744 100%) border-box;
 }
 
 .page-hero-add {
   background:
     linear-gradient(95deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.28) 44%, rgba(255, 255, 255, 0.02) 100%) padding-box,
-    url('/assets/images/Playful%20Bunnies%20in%20a%20Pastel%20Meadow.png') center / cover no-repeat padding-box,
+    url('/assets/images/Playful%20Bunnies%20in%20a%20Pastel%20Meadow.webp') center / cover no-repeat padding-box,
     linear-gradient(130deg, #00d4d4 0%, #009c9c 35%, #ff5c80 72%, #ff1744 100%) border-box;
 }
 
@@ -508,13 +508,13 @@
   .page-hero-pets {
     background:
       linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.24) 58%, rgba(255, 255, 255, 0.04) 100%) padding-box,
-      url('/assets/images/Pastel%20Seagulls%20Above%20Dreamy%20Clouds.png') center / cover no-repeat padding-box,
+      url('/assets/images/Pastel%20Seagulls%20Above%20Dreamy%20Clouds.webp') center / cover no-repeat padding-box,
       linear-gradient(130deg, #00d4d4 0%, #009c9c 35%, #ff5c80 72%, #ff1744 100%) border-box;
   }
   .page-hero-add {
     background:
       linear-gradient(180deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.26) 60%, rgba(255, 255, 255, 0.04) 100%) padding-box,
-      url('/assets/images/Playful%20Bunnies%20in%20a%20Pastel%20Meadow.png') center / cover no-repeat padding-box,
+      url('/assets/images/Playful%20Bunnies%20in%20a%20Pastel%20Meadow.webp') center / cover no-repeat padding-box,
       linear-gradient(130deg, #00d4d4 0%, #009c9c 35%, #ff5c80 72%, #ff1744 100%) border-box;
   }
 }
@@ -1284,7 +1284,7 @@
 .inbox-rail {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.04) 46%, rgba(255, 255, 255, 0.66) 100%),
-    url('/assets/images/Playful%20Kittens%20Climbing%20a%20Sunlit%20Tree.png') center / cover no-repeat;
+    url('/assets/images/Playful%20Kittens%20Climbing%20a%20Sunlit%20Tree.webp') center / cover no-repeat;
 }
 
 .inbox-rail-label {
@@ -1388,7 +1388,7 @@
   border: 3px solid transparent;
   background:
     linear-gradient(95deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.34) 48%, rgba(255, 255, 255, 0.04) 100%) padding-box,
-    url('/assets/images/Tender%20Kitten%20High-Five%20Moment.png') center / cover no-repeat padding-box,
+    url('/assets/images/Tender%20Kitten%20High-Five%20Moment.webp') center / cover no-repeat padding-box,
     linear-gradient(130deg, #00d4d4 0%, #009c9c 40%, #ff5c80 75%, #ff1744 100%) border-box;
   box-shadow:
     0 0 28px -2px rgba(0, 200, 200, 0.36),
@@ -1863,7 +1863,7 @@
 .page-hero-map {
   background:
     linear-gradient(95deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.42) 48%, rgba(255, 255, 255, 0.08) 100%) padding-box,
-    url('/assets/images/Whimsical Parrots Over a Pink Meadow.png') center / cover no-repeat padding-box,
+    url('/assets/images/Whimsical Parrots Over a Pink Meadow.webp') center / cover no-repeat padding-box,
     linear-gradient(130deg, #00d4d4 0%, #009c9c 36%, #ff5c80 72%, #ff1744 100%) border-box;
   margin-bottom: 24px;
 }
@@ -2903,7 +2903,7 @@
   .page-hero-map {
     background:
       linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.45) 60%, rgba(255, 255, 255, 0.12) 100%) padding-box,
-      url('/assets/images/Whimsical Parrots Over a Pink Meadow.png') center / cover no-repeat padding-box,
+      url('/assets/images/Whimsical Parrots Over a Pink Meadow.webp') center / cover no-repeat padding-box,
       linear-gradient(130deg, #00d4d4 0%, #009c9c 36%, #ff5c80 72%, #ff1744 100%) border-box;
   }
   .pet-map-toolbar {

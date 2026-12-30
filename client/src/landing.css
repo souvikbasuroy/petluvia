@@ -444,17 +444,17 @@ html:root .landing-page-root .tile-dark {
     inset 0 0 0 3px rgba(44, 224, 223, 0.36);
 }
 
-html:root .landing-page-root .i-dog { background-image: url('/assets/images/dog_e2441791.jpg'); background-position: 50% 20%; }
+html:root .landing-page-root .i-dog { background-image: url('/assets/images/dog_e2441791.webp'); background-position: 50% 20%; }
 html:root .landing-page-root .i-cat { background-image: url('/assets/images/cat_dc9c0aba.jpeg'); background-position: 50% 22%; }
 html:root .landing-page-root .i-bird { background-image: url('/assets/images/bird_3ed2ac7a.jpg'); background-position: 50% 20%; }
-html:root .landing-page-root .i-fish { background-image: url('/assets/images/fish_2a47dd4d.jpg'); background-position: 50% 50%; }
+html:root .landing-page-root .i-fish { background-image: url('/assets/images/fish_2a47dd4d.webp'); background-position: 50% 50%; }
 html:root .landing-page-root .i-rabbit { background-image: url('/assets/images/rabbit_a9e4de9b.jpg'); background-position: 50% 28%; }
-html:root .landing-page-root .i-puppy { background-image: url('/assets/images/pet_puppy_1797775160472.jpg'); background-position: 50% 22%; }
-html:root .landing-page-root .i-kitten { background-image: url('/assets/images/pet_kitten_1797775162327.jpg'); background-position: 50% 20%; }
-html:root .landing-page-root .i-hamster { background-image: url('/assets/images/pet_hamster_1797775162702.jpg'); background-position: 50% 35%; }
-html:root .landing-page-root .i-guineapig { background-image: url('/assets/images/pet_guineapig_1797775163075.jpg'); background-position: 50% 42%; }
-html:root .landing-page-root .i-turtle { background-image: url('/assets/images/pet_turtle_1797775162518.jpg'); background-position: 50% 48%; }
-html:root .landing-page-root .i-budgie { background-image: url('/assets/images/pet_budgie_1797775165405.jpg'); background-position: 50% 24%; }
+html:root .landing-page-root .i-puppy { background-image: url('/assets/images/pet_puppy_1797775160472.webp'); background-position: 50% 22%; }
+html:root .landing-page-root .i-kitten { background-image: url('/assets/images/pet_kitten_1797775162327.webp'); background-position: 50% 20%; }
+html:root .landing-page-root .i-hamster { background-image: url('/assets/images/pet_hamster_1797775162702.webp'); background-position: 50% 35%; }
+html:root .landing-page-root .i-guineapig { background-image: url('/assets/images/pet_guineapig_1797775163075.webp'); background-position: 50% 42%; }
+html:root .landing-page-root .i-turtle { background-image: url('/assets/images/pet_turtle_1797775162518.webp'); background-position: 50% 48%; }
+html:root .landing-page-root .i-budgie { background-image: url('/assets/images/pet_budgie_1797775165405.webp'); background-position: 50% 24%; }
 
 html:root .landing-page-root .hero {
   position: relative;

@@ -145,7 +145,7 @@ function GlobalPetMapVisual() {
   return (
     <div className="flex h-full min-h-[190px] w-full items-center justify-center bg-gradient-to-br from-[#f0faf9] via-[#ffffff] to-[#fff8ee] p-4 sm:min-h-[220px] sm:p-5">
       <img
-        src="/assets/images/Create_world_map_of_pets.png"
+        src="/assets/images/Create_world_map_of_pets.webp"
         alt="World map of pets available for adoption"
         className="block h-full w-full rounded-2xl object-contain drop-shadow-[0_12px_24px_rgba(0,80,80,0.12)]"
         loading="lazy"

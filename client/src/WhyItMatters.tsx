@@ -118,6 +118,8 @@ function renderSlideContent(index: number) {
           <img
             src="/assets/images/help1_c53aef7a.jpeg"
             alt="Compassionate rescuer feeding street dogs from bowls outdoors in India"
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="why-slide-media h-full w-full object-cover object-center"
           />
@@ -169,6 +171,8 @@ function renderSlideContent(index: number) {
           <img
             src="/assets/images/help3_cd6087b1.jpeg"
             alt="Gentle hands feeding a tiny rescued green baby parakeet"
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="why-slide-media h-full w-full object-cover object-center"
           />
@@ -219,6 +223,8 @@ function renderSlideContent(index: number) {
         <img
           src="/assets/images/help2_b97c53de.jpeg"
           alt="Smiling animal rescuer gently holding two rescued cats outdoors"
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="why-slide-media h-full w-full object-cover object-[50%_18%]"
         />

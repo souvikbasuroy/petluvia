@@ -4,15 +4,15 @@
   --mode: mob;
   --img-rabbit: url('/assets/images/rabbit_a9e4de9b.jpg');
   --img-bird: url('/assets/images/bird_3ed2ac7a.jpg');
-  --img-fish: url('/assets/images/fish_2a47dd4d.jpg');
-  --img-dog: url('/assets/images/dog_e2441791.jpg');
+  --img-fish: url('/assets/images/fish_2a47dd4d.webp');
+  --img-dog: url('/assets/images/dog_e2441791.webp');
   --img-cat: url('/assets/images/cat_dc9c0aba.jpeg');
-  --img-puppy: url('/assets/images/pet_puppy_1797775160472.jpg');
-  --img-kitten: url('/assets/images/pet_kitten_1797775162327.jpg');
-  --img-hamster: url('/assets/images/pet_hamster_1797775162702.jpg');
-  --img-guineapig: url('/assets/images/pet_guineapig_1797775163075.jpg');
-  --img-turtle: url('/assets/images/pet_turtle_1797775162518.jpg');
-  --img-budgie: url('/assets/images/pet_budgie_1797775165405.jpg');
+  --img-puppy: url('/assets/images/pet_puppy_1797775160472.webp');
+  --img-kitten: url('/assets/images/pet_kitten_1797775162327.webp');
+  --img-hamster: url('/assets/images/pet_hamster_1797775162702.webp');
+  --img-guineapig: url('/assets/images/pet_guineapig_1797775163075.webp');
+  --img-turtle: url('/assets/images/pet_turtle_1797775162518.webp');
+  --img-budgie: url('/assets/images/pet_budgie_1797775165405.webp');
   --display: "Archivo", "Arial Black", Impact, system-ui, sans-serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 

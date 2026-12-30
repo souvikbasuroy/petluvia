@@ -102,6 +102,7 @@ class FirebaseService {
       await file.save(imageBuffer, {
         metadata: {
           contentType: normalizedMimeType,
+          cacheControl: 'public, max-age=31536000, immutable',
         },
       });
 
@@ -119,7 +120,7 @@ class FirebaseService {
     if (!mimeType.startsWith('image/')) throw new Error('Profile photo must be an image');
     const extension = getExtensionForMimeType(mimeType.toLowerCase().split(';')[0].trim());
     const file = getStorage().bucket().file(`profiles/${uid}/avatar.${extension}`);
-    await file.save(imageBuffer, { metadata: { contentType: mimeType, cacheControl: 'public, max-age=3600' }, resumable: false });
+    await file.save(imageBuffer, { metadata: { contentType: mimeType, cacheControl: 'public, max-age=31536000, immutable' }, resumable: false });
     await file.makePublic();
     return `${file.publicUrl()}?v=${Date.now()}`;
   }

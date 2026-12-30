@@ -29,7 +29,7 @@ const SHOWCASE_PAGES: ShowcasePage[] = [
     subtitle: 'All pet profiles in one clean gallery',
     summary:
       'Browse listings with complete breed, age, size, location, and temperament details, filter by animal type or gender, and add a new companion in moments.',
-    src: '/assets/images/Petluvia_%20Find%20Your%20Forever%20Friend.png',
+    src: '/assets/images/Petluvia_%20Find%20Your%20Forever%20Friend.webp',
     alt: 'PETLUVIA Find a Pet page displaying Jamuna the parakeet, Alex the puppy, and Cleo the cat with breed, age, location, and Add a Pet controls',
     accent: '#009C9C',
     softBg: 'rgba(0, 156, 156, 0.09)',
@@ -42,7 +42,7 @@ const SHOWCASE_PAGES: ShowcasePage[] = [
     subtitle: 'Private conversations with owners',
     summary:
       'Message pet owners, rescuers, and shelters directly inside a thread tied to each listing—keeping phone numbers and personal contact info private.',
-    src: '/assets/images/Pet%20Adoption%20Chat%20Dashboard.png',
+    src: '/assets/images/Pet%20Adoption%20Chat%20Dashboard.webp',
     alt: 'PETLUVIA private Adoption Chat Dashboard showing a conversation about Jamuna between adopter and owner with read receipts',
     accent: '#FF1744',
     softBg: 'rgba(255, 23, 68, 0.08)',
@@ -55,7 +55,7 @@ const SHOWCASE_PAGES: ShowcasePage[] = [
     subtitle: 'Discover nearby and global listings',
     summary:
       'Explore approximate city-level pins across your neighborhood and around the world, search by breed or city, and open any pet profile directly from the map.',
-    src: '/assets/images/Pet%20Map_%20Find%20Friends%20Nearby.png',
+    src: '/assets/images/Pet%20Map_%20Find%20Friends%20Nearby.webp',
     alt: 'PETLUVIA Pet Map page showing global city-level pet pins across Europe, Africa, and India alongside a searchable Explore pets list',
     accent: '#FF9800',
     softBg: 'rgba(255, 152, 0, 0.1)',
@@ -245,6 +245,8 @@ export default function AppShowcase() {
                       src={page.src}
                       alt={page.alt}
                       draggable={false}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       aria-hidden={!active}
                       className={`gallery-stage-img ${active ? 'is-active' : ''}`}

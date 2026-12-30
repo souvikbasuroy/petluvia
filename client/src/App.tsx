@@ -10,6 +10,7 @@ import LandingPage from './LandingPage';
 import { ConversationPage, InboxPage } from './Messages';
 import { useAuth } from './lib/auth';
 import { ageLabel, api, PET_ANIMAL_TYPES, normalizePetAnimal, petAnimalLabel, type Pet, type PetAnimal } from './lib/api';
+import { optimizePetImage } from './lib/image-optimization';
 
 function App() {
   return <>
@@ -134,7 +135,7 @@ export function SiteHeader() {
   return <header className="site-nav app-site-nav">
     <Link to="/" className="brand-link" aria-label="PETLUVIA Home">
       <img
-        src="/assets/images/PetLuvia__A_Little_Love_cd312681.png"
+        src="/assets/images/PetLuvia__A_Little_Love_cd312681.webp"
         alt="PETLUVIA logo"
         className="brand-logo"
         referrerPolicy="no-referrer"
@@ -166,7 +167,7 @@ export function SiteFooter() {
         <div className="lg:col-span-5">
           <a href="/#top" className="footer-3d-logo-link inline-flex items-center gap-4 whitespace-nowrap" aria-label="PETLUVIA Home">
             <span className="footer-3d-logo-tile grid h-16 w-16 shrink-0 place-items-center p-1.5">
-              <img src="/assets/images/PetLuvia__A_Little_Love_cd312681.png" alt="PETLUVIA logo" className="h-full w-full object-contain mix-blend-multiply" />
+              <img src="/assets/images/PetLuvia__A_Little_Love_cd312681.webp" alt="PETLUVIA logo" className="h-full w-full object-contain mix-blend-multiply" />
             </span>
             <span>
               <span className="font-display block text-2xl font-black uppercase leading-none tracking-[-0.04em] sm:text-3xl"><span className="text-[#2ce0df]">PET</span><span className="text-[#ff335c]">LUVIA</span></span>
@@ -251,7 +252,8 @@ function SettingsPage() {
     try {
       let nextAvatar = avatarUrl;
       if (avatarFile) {
-        const body = new FormData(); body.append('image', avatarFile, avatarFile.name);
+        const optimizedAvatar = await optimizePetImage(avatarFile);
+        const body = new FormData(); body.append('image', optimizedAvatar, optimizedAvatar.name);
         const result = await api<{ avatarUrl: string }>('/users/me/avatar', { method: 'POST', body });
         nextAvatar = result.avatarUrl;
       }
@@ -342,7 +344,7 @@ function AuthPage() {
     <section className="auth-panel">
       <div className="auth-card">
         <Link to="/" className="auth-form-logo-link" aria-label="PETLUVIA home">
-          <img className="auth-form-logo" src="/assets/images/PetLuvia__A_Little_Love_cd312681.png" alt="PETLUVIA logo" />
+          <img className="auth-form-logo" src="/assets/images/PetLuvia__A_Little_Love_cd312681.webp" alt="PETLUVIA logo" />
         </Link>
         <Link to="/" className="auth-back"><ArrowLeft size={18} /> Back to home</Link>
         <div className="auth-heading">
@@ -657,7 +659,7 @@ function PetCard({ pet, onView, onMessage, isOwnPet }: { pet: Pet; onView: () =>
   return <article className="pet-card">
     <div className="pet-card-inner">
       <button className="pet-card-image" onClick={onView} aria-label={`View ${pet.name}`}>
-        <img src={pet.imageUrl} alt={pet.name} loading="lazy" />
+        <img src={pet.imageUrl} alt={pet.name} loading="lazy" decoding="async" />
         <span className="pet-card-type">{petAnimalLabel(pet.animalType)}</span>
         <span className="pet-card-image-hint">Meet {pet.name}</span>
       </button>
@@ -746,7 +748,10 @@ function PetDetailPage() {
         body.append('name', editName.trim());
         body.append('description', editDescription.trim());
         body.append('existingImages', JSON.stringify(editExistingImages));
-        editNewFiles.forEach(file => body.append('images', file, file.name));
+        for (const file of editNewFiles) {
+          const optimized = await optimizePetImage(file);
+          body.append('images', optimized, optimized.name);
+        }
         updated = await api<Pet>(`/pets/${pet.id}`, { method: 'PUT', body });
       } else {
         updated = await api<Pet>(`/pets/${pet.id}`, { method: 'PUT', body: JSON.stringify({ name: editName.trim(), description: editDescription.trim() }) });
@@ -835,7 +840,10 @@ function AddPetPage() {
     if (form.adoptionFeeType === 'fee' && (!form.adoptionFeeAmount || !Number.isFinite(Number(form.adoptionFeeAmount)) || Number(form.adoptionFeeAmount) < 0)) { setError('Enter a valid adoption fee amount.'); return; }
     setBusy(true); setError('');
     const body = new FormData();
-    files.forEach(file => body.append('images', file, file.name));
+    for (const file of files) {
+      const optimized = await optimizePetImage(file);
+      body.append('images', optimized, optimized.name);
+    }
     const location = [form.area, form.city, form.state, form.country, form.pinCode].filter(Boolean).join(', ');
     const values: Record<string, string> = { name: form.name.trim(), animalType: form.animalType, breed: form.breed.trim(), gender: form.gender, age: JSON.stringify({ years: Number(form.ageYears), months: Number(form.ageMonths) }), size: form.size, colour: form.colour.trim(), weightKg: form.weightKg, country: form.country, state: form.state, city: form.city, area: form.area.trim(), pinCode: form.pinCode.trim(), adoptionLocation: form.adoptionLocation.trim(), vaccination: form.vaccination, deworming: form.deworming, neuteredSpayed: form.neuteredSpayed, medicalCondition: form.medicalCondition, hasDisability: String(form.hasDisability), medicalDetails: form.medicalDetails.trim(), personalityTraits: JSON.stringify(form.personalityTraits), adoptionStatus: form.adoptionStatus, location, adoptionDate: form.adoptionDate, goodWith: JSON.stringify(form.goodWith), suitableFor: JSON.stringify(form.suitableFor), indoorOutdoor: form.indoorOutdoor, adoptionFeeType: form.adoptionFeeType, adoptionFeeAmount: form.adoptionFeeAmount, adoptionRequirements: form.adoptionRequirements.trim(), description: form.description.trim() };
     Object.entries(values).forEach(([key, value]) => body.append(key, value));
@@ -1035,7 +1043,7 @@ function ConfirmLogoutModal({ open, busy, userName, userEmail, onCancel, onConfi
         <p id="logout-confirm-copy">You can sign back in anytime to check your private messages and pet listings.</p>
         {(userName || userEmail) && (
           <div className="delete-confirm-pet">
-            <img src="/assets/images/PetLuvia__A_Little_Love_cd312681.png" alt="PETLUVIA" />
+            <img src="/assets/images/PetLuvia__A_Little_Love_cd312681.webp" alt="PETLUVIA" />
             <span><strong>{userName || 'PETLUVIA Member'}</strong><small>{userEmail}</small></span>
           </div>
         )}
@@ -1054,7 +1062,7 @@ function PageLoading({ overlay = false }: { overlay?: boolean }) {
     <div className="petluvia-loader-card">
       <div className="petluvia-loader-orbit">
         <span className="petluvia-loader-ring" aria-hidden="true" />
-        <img src="/assets/images/PetLuvia__A_Little_Love_cd312681.png" alt="PETLUVIA" className="petluvia-loader-logo" />
+        <img src="/assets/images/PetLuvia__A_Little_Love_cd312681.webp" alt="PETLUVIA" className="petluvia-loader-logo" />
       </div>
       <div className="petluvia-loader-wordmark">
         <span className="brand-pet">PET</span>

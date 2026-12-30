@@ -23,7 +23,7 @@ const REVIEWS: CustomerReview[] = [
     petLabel: 'Cozy evening with bunny',
     quote:
       "Honestly, this picture reminds me that happiness doesn't always come from big things. Sometimes, it's just a quiet evening, a little warmth, and a tiny friend sitting beside you. I love how PETLUVIA celebrates these beautiful little bonds between humans and animals. Every pet deserves this kind of love, patience, and care. ❤️🐰",
-    src: '/assets/images/Cozy%20Study%20Evening%20with%20Rabbit.png',
+    src: '/assets/images/Cozy%20Study%20Evening%20with%20Rabbit.webp',
     alt: 'Aditya smiling warmly at a small white rabbit on his wooden study desk during a snowy evening',
     objectPosition: '50% 36%',
     accent: '#ff9800',
@@ -37,7 +37,7 @@ const REVIEWS: CustomerReview[] = [
     petLabel: 'Balcony morning with parrot',
     quote:
       "There's something so beautiful about the bond we share with our little feathered friends. Every morning, my parrot fills my home with happiness, tiny conversations, and endless surprises. It's amazing how such a little soul can bring so much joy into our lives. Thank you, PETLUVIA, for celebrating these special connections. 💚🦜",
-    src: '/assets/images/Snowy%20Balcony%20Portrait%20with%20Parrot.png',
+    src: '/assets/images/Snowy%20Balcony%20Portrait%20with%20Parrot.webp',
     alt: 'Riya smiling on a candlelit balcony while holding her green ringneck parrot on her finger',
     objectPosition: '50% 36%',
     accent: '#009c9c',
@@ -51,7 +51,7 @@ const REVIEWS: CustomerReview[] = [
     petLabel: 'Snowy playtime with husky',
     quote:
       "Watching my children grow up with our furry best friend is one of the greatest joys of my life. The laughter, the little hugs, and those snowy playtime memories are moments I wish I could keep forever. He's not just our pet anymore; he's a part of our family. Every home deserves a bond this beautiful. ❤️🐾",
-    src: '/assets/images/Snowy%20Playground%20Fun%20with%20Husky.png',
+    src: '/assets/images/Snowy%20Playground%20Fun%20with%20Husky.webp',
     alt: 'Two laughing children hugging their white husky dog in the snow beside a lit playground',
     objectPosition: '50% 66%',
     accent: '#ff1744',
@@ -65,7 +65,7 @@ const REVIEWS: CustomerReview[] = [
     petLabel: 'Vanity moments with cat',
     quote:
       "Getting ready is always more fun when my little companion refuses to leave my side! 🥹💕 She sits beside me, watches everything I do, and somehow makes even the simplest moments feel special. She's my little shadow, my comfort, and my sweetest source of happiness. Life is so much more beautiful with her around!",
-    src: '/assets/images/Glamorous%20Winter%20Vanity%20with%20Cat.png',
+    src: '/assets/images/Glamorous%20Winter%20Vanity%20with%20Cat.webp',
     alt: 'Meera smiling in front of a glowing vanity mirror while her fluffy white cat looks up beside her',
     objectPosition: '46% 42%',
     accent: '#ff1744',
@@ -363,6 +363,8 @@ function MobileReviewsStage() {
                   src={review.src}
                   alt={review.alt}
                   draggable={false}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover"
                   style={{ objectPosition: review.objectPosition }}
@@ -1068,6 +1070,8 @@ export default function ReviewsSection() {
                   <img
                     src={review.src}
                     alt={review.alt}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="h-64 w-full object-cover sm:h-full"
                     style={{ objectPosition: review.objectPosition }}
