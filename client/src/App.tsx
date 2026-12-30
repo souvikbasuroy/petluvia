@@ -132,7 +132,7 @@ function SiteLayout() {
 export function SiteHeader() {
   const { user } = useAuth();
   return <header className="site-nav app-site-nav">
-    <Link to="/" target="_blank" rel="noopener noreferrer" className="brand-link" aria-label="PETLUVIA Home (opens in a new tab)">
+    <Link to="/" className="brand-link" aria-label="PETLUVIA Home">
       <img
         src="/assets/images/PetLuvia__A_Little_Love_cd312681.png"
         alt="PETLUVIA logo"
@@ -145,7 +145,7 @@ export function SiteHeader() {
       </span>
     </Link>
     <nav className="nav-links" aria-label="Main navigation">
-      <NavLink to="/" end target="_blank" rel="noopener noreferrer" className="nav-link"><Home size={15} aria-hidden="true" /><span>Home</span></NavLink>
+      <NavLink to="/" end className="nav-link"><Home size={15} aria-hidden="true" /><span>Home</span></NavLink>
       <NavLink to="/pet/list" className="nav-link"><PawPrint size={15} aria-hidden="true" /><span>Find a Pet</span></NavLink>
       <NavLink to="/pet/add" className="nav-link"><Plus size={15} aria-hidden="true" /><span>Add a Pet</span></NavLink>
       <NavLink to="/map" className="nav-link"><MapPin size={15} aria-hidden="true" /><span>Pet Map</span></NavLink>
@@ -164,7 +164,7 @@ export function SiteFooter() {
     <div className="footer-3d-inner relative z-10 mx-auto max-w-7xl px-6 pt-20 pb-12 md:px-12 lg:px-16 lg:pt-24 lg:pb-14">
       <div className="footer-3d-deck grid gap-10 p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-12">
         <div className="lg:col-span-5">
-          <a href="/#top" target="_blank" rel="noopener noreferrer" className="footer-3d-logo-link inline-flex items-center gap-4 whitespace-nowrap" aria-label="PETLUVIA Home (opens in a new tab)">
+          <a href="/#top" className="footer-3d-logo-link inline-flex items-center gap-4 whitespace-nowrap" aria-label="PETLUVIA Home">
             <span className="footer-3d-logo-tile grid h-16 w-16 shrink-0 place-items-center p-1.5">
               <img src="/assets/images/PetLuvia__A_Little_Love_cd312681.png" alt="PETLUVIA logo" className="h-full w-full object-contain mix-blend-multiply" />
             </span>
@@ -177,9 +177,9 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Explore PETLUVIA" className="flex flex-col gap-3.5 lg:col-span-4 lg:border-l lg:border-white/12 lg:pl-10">
           <span className="font-display text-xs font-bold uppercase tracking-[0.16em] text-[#007f80]">Explore</span>
-      <a href="/#top" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Home</span></a>
-          <a href="/#why-it-matters" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Why It Matters</span></a>
-          <a href="/#our-solution" target="_blank" rel="noopener noreferrer" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Our Solution</span></a>
+      <a href="/#top" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Home</span></a>
+          <a href="/#why-it-matters" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Why It Matters</span></a>
+          <a href="/#our-solution" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Our Solution</span></a>
           <Link to="/pet/list" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Find a Pet</span></Link>
           <Link to="/pet/add" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Add a Pet</span></Link>
           <Link to="/map" className="footer-3d-nav-link text-sm font-semibold sm:text-[15px]"><ArrowRight className="h-4 w-4 shrink-0 text-[#ff335c]" aria-hidden="true" /><span>Pet Map</span></Link>
@@ -341,10 +341,10 @@ function AuthPage() {
     </section>
     <section className="auth-panel">
       <div className="auth-card">
-        <Link to="/" className="auth-form-logo-link" target="_blank" rel="noopener noreferrer" aria-label="PETLUVIA home (opens in a new tab)">
+        <Link to="/" className="auth-form-logo-link" aria-label="PETLUVIA home">
           <img className="auth-form-logo" src="/assets/images/PetLuvia__A_Little_Love_cd312681.png" alt="PETLUVIA logo" />
         </Link>
-        <Link to="/" target="_blank" rel="noopener noreferrer" className="auth-back"><ArrowLeft size={18} /> Back to home</Link>
+        <Link to="/" className="auth-back"><ArrowLeft size={18} /> Back to home</Link>
         <div className="auth-heading">
           <p className="eyebrow">A new friend is waiting</p>
           <h1>{registering ? 'Create your account' : 'Welcome back'}</h1>
