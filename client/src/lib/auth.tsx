@@ -3,7 +3,7 @@ import { initializeApp, getApps } from 'firebase/app';
 import { createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile, type User as FirebaseUser } from 'firebase/auth';
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyC73sDb-f8ecXphDay25LPCndrapbdlz-I',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: 'petluvia.firebaseapp.com',
   projectId: 'petluvia',
   storageBucket: 'petluvia.firebasestorage.app',
